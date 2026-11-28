@@ -199,6 +199,7 @@ GameObject:
   - component: {fileID: 4482214524940985835}
   - component: {fileID: 5388794701372488748}
   - component: {fileID: 1658749575441362228}
+  - component: {fileID: 8038512621522591297}
   m_Layer: 0
   m_Name: LN3D_Modular_CatWalk_SupportBig2x4
   m_TagString: Untagged
@@ -460,6 +461,19 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2107627250327354110, guid: 32b9570951491d8439f5c7c991a85f1a, type: 3}
+--- !u!114 &8038512621522591297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6543957905540043609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2084a73e7ea1d6b47ab3a25b84815c1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  stepHeight: 3
 --- !u!1 &9069257898701179315
 GameObject:
   m_ObjectHideFlags: 0
