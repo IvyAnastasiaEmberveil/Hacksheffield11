@@ -228,6 +228,7 @@ GameObject:
   - component: {fileID: 3227770340044579706}
   - component: {fileID: 5211188529559280615}
   - component: {fileID: 9152987545584267460}
+  - component: {fileID: 2973800639129696805}
   m_Layer: 0
   m_Name: LN3D_Modular_CatWalk_Tree4x4
   m_TagString: Untagged
@@ -1097,6 +1098,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.05000019, y: 0.049999952, z: 1.1499999}
   m_Center: {x: 0.87499976, y: 0.44499993, z: 1.4250001}
+--- !u!65 &2973800639129696805
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6543957905540043609}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0, z: 2}
+  m_Center: {x: 2, y: 0, z: 0}
 --- !u!1 &9069257898701179315
 GameObject:
   m_ObjectHideFlags: 0
