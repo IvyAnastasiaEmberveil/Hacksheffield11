@@ -110,9 +110,7 @@ public class WirePlug : MonoBehaviour
         // Optional: Disable your VR grab script so the player cannot pull it back out
         if (lockOnConnect)
         {
-            // Example for XR Interaction Toolkit:
-            // var grab = GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
-            // if (grab != null) grab.enabled = false;
+            GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>().enabled = false;
         }
 
         if (boxManager != null)
