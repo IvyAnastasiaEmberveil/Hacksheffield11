@@ -6,13 +6,17 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class ClipmapOceanMesh : MonoBehaviour
 {
+    [Header("Tracking")]
+    [Tooltip("The target to center the clipmap around (usually the Main Camera or Player). If unassigned, uses Camera.main.")]
+    public Transform target;
+
     [Header("Clipmap Topology")]
     [Tooltip("Cells across each ring. Must be a multiple of 8 (e.g., 24, 32, 48, 64).")]
-    [Range(16, 128)]
+    [Range(16, 256)]
     public int gridSize = 32;
 
     [Tooltip("Number of concentric levels (Level 0 = center patch, Level 1+ = hollow rings).")]
-    [Range(2, 10)]
+    [Range(2, 50)]
     public int ringCount = 6;
 
     [Tooltip("World-space width (in meters) of a single cell in the center patch.")]
@@ -26,11 +30,37 @@ public class ClipmapOceanMesh : MonoBehaviour
         GenerateMesh();
     }
 
+    private void LateUpdate()
+    {
+        UpdateCenterPosition();
+    }
+
     private void OnValidate()
     {
         // Enforce multiple of 8 so inner holes and 2x2 stitched blocks align cleanly
         gridSize = Mathf.Max(16, Mathf.RoundToInt(gridSize / 8f) * 8);
         GenerateMesh();
+    }
+
+    private void UpdateCenterPosition()
+    {
+        if (target == null)
+        {
+            if (Camera.main != null)
+                target = Camera.main.transform;
+            else
+                return;
+        }
+
+        // Snap the position to the base cell size grid to prevent vertex shimmering
+        Vector3 targetPos = target.position;
+        float snapSize = baseCellSize;
+
+        float snappedX = Mathf.Floor(targetPos.x / snapSize) * snapSize;
+        float snappedZ = Mathf.Floor(targetPos.z / snapSize) * snapSize;
+
+        // Keep the ocean at a fixed height (or follow target's Y if desired)
+        transform.position = new Vector3(snappedX, transform.position.y, snappedZ);
     }
 
     public void GenerateMesh()
