@@ -241,7 +241,7 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 4170326897803796470}
-  - screenRelativeHeight: 0.07656246
+  - screenRelativeHeight: 0.20320162
     fadeTransitionWidth: 0
     renderers:
     - renderer: {fileID: 8757264904623070454}
@@ -326,7 +326,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5566632226826490253, guid: 32b9570951491d8439f5c7c991a85f1a, type: 3}
 --- !u!64 &8205147985492477083
@@ -348,7 +348,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -3518424813678473115, guid: 32b9570951491d8439f5c7c991a85f1a, type: 3}
 --- !u!1 &9069257898701179315

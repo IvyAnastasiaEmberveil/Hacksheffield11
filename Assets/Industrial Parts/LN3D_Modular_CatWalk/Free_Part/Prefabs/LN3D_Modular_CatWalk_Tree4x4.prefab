@@ -1118,7 +1118,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 1, y: 0, z: 2}
-  m_Center: {x: 2, y: 0, z: 0}
+  m_Center: {x: 1.5, y: 0, z: 0}
 --- !u!1 &9069257898701179315
 GameObject:
   m_ObjectHideFlags: 0
