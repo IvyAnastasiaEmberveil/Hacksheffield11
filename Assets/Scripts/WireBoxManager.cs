@@ -4,6 +4,7 @@ using UnityEngine;
 public class WireBoxManager : MonoBehaviour
 {
     [System.Serializable]
+
     public struct WireTheme
     {
         public WireColor color;
@@ -19,6 +20,9 @@ public class WireBoxManager : MonoBehaviour
     public UnityEngine.Events.UnityEvent onPuzzleSolved;
 
     private bool isSolved;
+
+    [Header("Beacon Object")]
+    public GameObject beacon;
 
     void Start()
     {
@@ -67,6 +71,9 @@ public class WireBoxManager : MonoBehaviour
         {
             if (!plug.isConnected) return;
         }
+
+        // Hide Beacon when complete
+        beacon.SetActive(false);
 
         isSolved = true;
         OilRigTaskManager.Instance.CompleteTask(OilRigTaskManager.PuzzleType.ElectricalRepair);
