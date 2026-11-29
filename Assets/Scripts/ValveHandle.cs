@@ -68,18 +68,25 @@ public class VRValveHandle : XRBaseInteractable
 
         Vector3 currentHandDirection = GetProjectedHandDirection(_activeInteractor);
 
-        // Ignore movement if the hand is too close to the center pivot
         if (currentHandDirection.sqrMagnitude < 0.0001f || _previousHandDirection.sqrMagnitude < 0.0001f)
             return;
 
         Vector3 worldAxis = GetWorldRotationAxis();
         float angleDelta = Vector3.SignedAngle(_previousHandDirection, currentHandDirection, worldAxis);
 
-        // Clamp between 0 (closed) and the randomly chosen goal
+        // Flip sign if the valve or a parent has a negative (mirrored) scale in the scene
+        Vector3 scale = transform.lossyScale;
+        if (scale.x * scale.y * scale.z < 0f)
+        {
+            angleDelta = -angleDelta;
+        }
+
         _currentAngle = Mathf.Clamp(_currentAngle + angleDelta, 0f, _targetAngle);
         ApplyRotation(_currentAngle);
 
         _previousHandDirection = currentHandDirection;
+
+
 
         if (_currentAngle >= _targetAngle - snapThresholdDegrees)
         {
@@ -87,19 +94,17 @@ public class VRValveHandle : XRBaseInteractable
         }
     }
 
+    private Vector3 GetWorldRotationAxis()
+    {
+        // Use transform (not transform.parent) so the valve's initial scene rotation is respected
+        return transform.TransformDirection(localRotationAxis.normalized).normalized;
+    }
+
     private Vector3 GetProjectedHandDirection(IXRSelectInteractor interactor)
     {
         Vector3 handWorldPos = interactor.GetAttachTransform(this).position;
         Vector3 pivotToHand = handWorldPos - transform.position;
         return Vector3.ProjectOnPlane(pivotToHand, GetWorldRotationAxis()).normalized;
-    }
-
-    private Vector3 GetWorldRotationAxis()
-    {
-        Vector3 axis = localRotationAxis.normalized;
-        return transform.parent != null
-            ? transform.parent.TransformDirection(axis).normalized
-            : axis;
     }
 
     private void ApplyRotation(float angle)
@@ -114,6 +119,7 @@ public class VRValveHandle : XRBaseInteractable
         ApplyRotation(_targetAngle);
 
         beaconObject.SetActive(false);
+        OilRigTaskManager.Instance.CompleteTask(OilRigTaskManager.PuzzleType.ValveTurning);
 
         // Force-release the player's hand and lock the interactable
         if (_activeInteractor != null && interactionManager != null)
