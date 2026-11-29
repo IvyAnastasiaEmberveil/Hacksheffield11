@@ -69,6 +69,7 @@ public class WireBoxManager : MonoBehaviour
         }
 
         isSolved = true;
+        OilRigTaskManager.Instance.CompleteTask(OilRigTaskManager.PuzzleType.ElectricalRepair);
         onPuzzleSolved?.Invoke();
     }
 }
