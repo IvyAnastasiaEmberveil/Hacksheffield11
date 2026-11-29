@@ -12,7 +12,10 @@ public class ClipboardSummoner : MonoBehaviour
     [SerializeField] private XRGrabInteractable clipboardInteractable;
 
     [Header("Input")]
-    [SerializeField] private InputActionReference summonAction; // Bind to RightHand secondaryButton (B)
+    [SerializeField]
+    private InputActionProperty aButtonAction = new InputActionProperty(
+        new InputAction("AButton", type: InputActionType.Button, binding: "<XRController>{RightHand}/primaryButton")
+    );
 
     private Rigidbody clipboardRb;
 
@@ -23,14 +26,15 @@ public class ClipboardSummoner : MonoBehaviour
 
     private void OnEnable()
     {
-        summonAction.action.Enable();
-        summonAction.action.performed += OnSummonPressed;
+        aButtonAction.action.Enable();
+        aButtonAction.action.performed += OnSummonPressed;
     }
 
     private void OnDisable()
     {
-        summonAction.action.performed -= OnSummonPressed;
+        aButtonAction.action.performed -= OnSummonPressed;
     }
+
 
     private void OnSummonPressed(InputAction.CallbackContext context)
     {
