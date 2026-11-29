@@ -70,7 +70,7 @@ public class OilRigTaskManager : MonoBehaviour
         if (clipboardText == null) return;
 
         StringBuilder sb = new StringBuilder();
-        sb.AppendLine("<b>RIG MAINTENANCE LOG</b>\n");
+        sb.AppendLine("<b>MAINTENANCE LOG</b>\n");
 
         foreach (var task in rigTasks)
         {

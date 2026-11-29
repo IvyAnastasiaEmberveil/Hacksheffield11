@@ -506,6 +506,7 @@ GameObject:
   - component: {fileID: 3259156613843095272}
   - component: {fileID: 6076272712356807183}
   - component: {fileID: 6476484501850210637}
+  - component: {fileID: 1165168191120631977}
   m_Layer: 0
   m_Name: WireBox
   m_TagString: Untagged
@@ -587,6 +588,27 @@ MonoBehaviour:
   onPuzzleSolved:
     m_PersistentCalls:
       m_Calls: []
+--- !u!65 &1165168191120631977
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1458459621659263234}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.6, y: 1, z: 1.5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1612532997432242937
 GameObject:
   m_ObjectHideFlags: 0
